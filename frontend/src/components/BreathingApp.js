@@ -63,6 +63,12 @@ const BreathingApp = () => {
     setPreparationTime(70);
     setText('PREPÁRATE...');
     
+    // Iniciar audio de meditación inmediatamente
+    if (meditationAudioRef.current) {
+      meditationAudioRef.current.currentTime = 0;
+      meditationAudioRef.current.play().catch(e => console.log('Error reproduciendo meditación:', e));
+    }
+    
     preparationIntervalRef.current = setInterval(() => {
       setPreparationTime((prevTime) => {
         if (prevTime <= 1) {
@@ -82,13 +88,7 @@ const BreathingApp = () => {
     setCurrentPhase('inhale');
     setPhaseTime(5);
     
-    // Reproducir audio de meditación
-    if (meditationAudioRef.current) {
-      meditationAudioRef.current.currentTime = 0;
-      meditationAudioRef.current.play().catch(e => console.log('Error reproduciendo meditación:', e));
-    }
-    
-    // Iniciar con inhalación
+    // Iniciar con inhalación inmediatamente
     startInhale();
     
     // Contador de fase (5 segundos)
