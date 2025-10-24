@@ -1,0 +1,341 @@
+import React, { useState, useEffect, useRef } from 'react';
+import './BreathingApp.css';
+
+const BreathingApp = () => {
+  const [isPreparation, setIsPreparation] = useState(false);
+  const [preparationTime, setPreparationTime] = useState(70); // 1:10 en segundos
+  const [isBreathing, setIsBreathing] = useState(false);
+  const [breathCount, setBreathCount] = useState(0);
+  const [currentPhase, setCurrentPhase] = useState('inhale');
+  const [breathingText, setText] = useState('PREPARADO');
+  const [phaseTime, setPhaseTime] = useState(5);
+  
+  // Volúmenes
+  const [volumeMeditation, setVolumeMeditation] = useState(50);
+  const [volumeBreath, setVolumeBreath] = useState(50);
+  
+  // Referencias de audio
+  const meditationAudioRef = useRef(null);
+  const inhaleAudioRef = useRef(null);
+  const exhaleAudioRef = useRef(null);
+  
+  // Intervalos
+  const preparationIntervalRef = useRef(null);
+  const breathingIntervalRef = useRef(null);
+  const phaseIntervalRef = useRef(null);
+  
+  useEffect(() => {
+    // Configurar volúmenes iniciales
+    if (meditationAudioRef.current) {
+      meditationAudioRef.current.volume = volumeMeditation / 100;
+    }
+    if (inhaleAudioRef.current) {
+      inhaleAudioRef.current.volume = volumeBreath / 100;
+    }
+    if (exhaleAudioRef.current) {
+      exhaleAudioRef.current.volume = volumeBreath / 100;
+    }
+  }, []);
+  
+  useEffect(() => {
+    if (meditationAudioRef.current) {
+      meditationAudioRef.current.volume = volumeMeditation / 100;
+    }
+  }, [volumeMeditation]);
+  
+  useEffect(() => {
+    if (inhaleAudioRef.current) {
+      inhaleAudioRef.current.volume = volumeBreath / 100;
+    }
+    if (exhaleAudioRef.current) {
+      exhaleAudioRef.current.volume = volumeBreath / 100;
+    }
+  }, [volumeBreath]);
+  
+  const formatTime = (seconds) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
+  
+  const startPreparation = () => {
+    setIsPreparation(true);
+    setPreparationTime(70);
+    setText('PREPÁRATE...');
+    
+    preparationIntervalRef.current = setInterval(() => {
+      setPreparationTime((prevTime) => {
+        if (prevTime <= 1) {
+          clearInterval(preparationIntervalRef.current);
+          startBreathingSession();
+          return 0;
+        }
+        return prevTime - 1;
+      });
+    }, 1000);
+  };
+  
+  const startBreathingSession = () => {
+    setIsPreparation(false);
+    setIsBreathing(true);
+    setBreathCount(0);
+    setCurrentPhase('inhale');
+    setPhaseTime(5);
+    
+    // Reproducir audio de meditación
+    if (meditationAudioRef.current) {
+      meditationAudioRef.current.currentTime = 0;
+      meditationAudioRef.current.play().catch(e => console.log('Error reproduciendo meditación:', e));
+    }
+    
+    // Iniciar con inhalación
+    startInhale();
+    
+    // Contador de fase (5 segundos)
+    phaseIntervalRef.current = setInterval(() => {
+      setPhaseTime((prevTime) => {
+        if (prevTime <= 1) {
+          return 5;
+        }
+        return prevTime - 1;
+      });
+    }, 1000);
+    
+    // Alternar entre inhalar y exhalar cada 5 segundos
+    breathingIntervalRef.current = setInterval(() => {
+      setCurrentPhase((prevPhase) => {
+        if (prevPhase === 'inhale') {
+          startExhale();
+          return 'exhale';
+        } else {
+          startInhale();
+          return 'inhale';
+        }
+      });
+    }, 5000);
+  };
+  
+  const startInhale = () => {
+    setText('INHALA');
+    setPhaseTime(5);
+    if (inhaleAudioRef.current) {
+      inhaleAudioRef.current.currentTime = 0;
+      inhaleAudioRef.current.play().catch(e => console.log('Error reproduciendo inhala:', e));
+    }
+  };
+  
+  const startExhale = () => {
+    setText('EXHALA');
+    setPhaseTime(5);
+    setBreathCount((prevCount) => prevCount + 1);
+    if (exhaleAudioRef.current) {
+      exhaleAudioRef.current.currentTime = 0;
+      exhaleAudioRef.current.play().catch(e => console.log('Error reproduciendo exhala:', e));
+    }
+  };
+  
+  const pauseSession = () => {
+    if (isPreparation) {
+      clearInterval(preparationIntervalRef.current);
+      setIsPreparation(false);
+      setText('PAUSADO');
+    } else if (isBreathing) {
+      clearInterval(breathingIntervalRef.current);
+      clearInterval(phaseIntervalRef.current);
+      setIsBreathing(false);
+      setText('PAUSADO');
+      
+      if (meditationAudioRef.current) {
+        meditationAudioRef.current.pause();
+      }
+      if (inhaleAudioRef.current) {
+        inhaleAudioRef.current.pause();
+      }
+      if (exhaleAudioRef.current) {
+        exhaleAudioRef.current.pause();
+      }
+    }
+  };
+  
+  const resumeSession = () => {
+    if (preparationTime > 0 && !isBreathing) {
+      startPreparation();
+    } else if (!isBreathing && breathCount > 0) {
+      setIsBreathing(true);
+      setPhaseTime(5);
+      
+      if (meditationAudioRef.current) {
+        meditationAudioRef.current.play().catch(e => console.log('Error:', e));
+      }
+      
+      if (currentPhase === 'inhale') {
+        startInhale();
+      } else {
+        startExhale();
+      }
+      
+      phaseIntervalRef.current = setInterval(() => {
+        setPhaseTime((prevTime) => {
+          if (prevTime <= 1) {
+            return 5;
+          }
+          return prevTime - 1;
+        });
+      }, 1000);
+      
+      breathingIntervalRef.current = setInterval(() => {
+        setCurrentPhase((prevPhase) => {
+          if (prevPhase === 'inhale') {
+            startExhale();
+            return 'exhale';
+          } else {
+            startInhale();
+            return 'inhale';
+          }
+        });
+      }, 5000);
+    }
+  };
+  
+  const resetSession = () => {
+    clearInterval(preparationIntervalRef.current);
+    clearInterval(breathingIntervalRef.current);
+    clearInterval(phaseIntervalRef.current);
+    
+    setIsPreparation(false);
+    setIsBreathing(false);
+    setPreparationTime(70);
+    setBreathCount(0);
+    setCurrentPhase('inhale');
+    setText('PREPARADO');
+    setPhaseTime(5);
+    
+    if (meditationAudioRef.current) {
+      meditationAudioRef.current.pause();
+      meditationAudioRef.current.currentTime = 0;
+    }
+    if (inhaleAudioRef.current) {
+      inhaleAudioRef.current.pause();
+      inhaleAudioRef.current.currentTime = 0;
+    }
+    if (exhaleAudioRef.current) {
+      exhaleAudioRef.current.pause();
+      exhaleAudioRef.current.currentTime = 0;
+    }
+  };
+  
+  const handleStart = () => {
+    if (!isPreparation && !isBreathing) {
+      startPreparation();
+    } else {
+      pauseSession();
+    }
+  };
+  
+  return (
+    <div className="breathing-container">
+      <div className="breathing-content">
+        <div className="logo-container">
+          <img src="/assets/images/logo.png" alt="Academia Cortex Logo" className="logo-image" />
+          <h1 className="logo-text">ACADEMIA CORTEX</h1>
+          <p className="subtitle">Respiración Somática</p>
+        </div>
+        
+        {isPreparation && (
+          <div className="preparation-timer">
+            <h2>Comienza en:</h2>
+            <div className="timer-display">{formatTime(preparationTime)}</div>
+          </div>
+        )}
+        
+        <div className="breathing-circle-container">
+          <div className={`breathing-circle ${currentPhase === 'inhale' && isBreathing ? 'inhaling' : ''}`}>
+            <div className="inner-circle"></div>
+          </div>
+          <div className={`breathing-text ${isBreathing ? 'pulsing' : ''}`}>{breathingText}</div>
+          {isBreathing && (
+            <div className="phase-timer">{phaseTime}s</div>
+          )}
+        </div>
+        
+        <div className="counter">
+          Respiraciones: <span className="breath-count">{breathCount}</span>
+        </div>
+        
+        <div className="controls">
+          <button 
+            className={`btn ${isPreparation || isBreathing ? 'btn-pause' : 'btn-start'}`}
+            onClick={handleStart}
+          >
+            {isPreparation || isBreathing ? 'PAUSAR' : breathCount > 0 ? 'CONTINUAR' : 'INICIAR'}
+          </button>
+          <button 
+            className="btn btn-reset"
+            onClick={resetSession}
+            disabled={!isPreparation && !isBreathing && breathCount === 0}
+          >
+            REINICIAR
+          </button>
+        </div>
+        
+        <div className="audio-controls">
+          <div className="audio-control-group">
+            <label className="audio-label">🎵 Meditación Guiada</label>
+            <div className="volume-container">
+              <span className="volume-icon">🔊</span>
+              <input 
+                type="range" 
+                className="volume-slider" 
+                min="0" 
+                max="100" 
+                value={volumeMeditation}
+                onChange={(e) => setVolumeMeditation(Number(e.target.value))}
+              />
+              <span className="volume-value">{volumeMeditation}%</span>
+            </div>
+          </div>
+          
+          <div className="audio-control-group">
+            <label className="audio-label">🫁 Inhala / Exhala</label>
+            <div className="volume-container">
+              <span className="volume-icon">🔊</span>
+              <input 
+                type="range" 
+                className="volume-slider" 
+                min="0" 
+                max="100" 
+                value={volumeBreath}
+                onChange={(e) => setVolumeBreath(Number(e.target.value))}
+              />
+              <span className="volume-value">{volumeBreath}%</span>
+            </div>
+          </div>
+        </div>
+        
+        <div className="instructions">
+          <h3>📖 Instrucciones</h3>
+          <p>• <strong>Inhala</strong> por la nariz durante 5 segundos</p>
+          <p>• <strong>Exhala</strong> por la nariz durante 5 segundos</p>
+          <p>• Visualiza que el aire masajea tu corazón o abdomen</p>
+          <p>• Mantén un ritmo constante y relajado</p>
+          <div className="pattern-info">
+            Patrón: <span className="pattern-highlight">5 seg inhalar - 5 seg exhalar</span>
+          </div>
+        </div>
+      </div>
+      
+      {/* Audio elements */}
+      <audio ref={meditationAudioRef} preload="auto">
+        <source src="/assets/audio/RESPIRACION_SOMATICA.mp3" type="audio/mpeg" />
+      </audio>
+      <audio ref={inhaleAudioRef} preload="auto">
+        <source src="/assets/audio/inala.mp3" type="audio/mpeg" />
+      </audio>
+      <audio ref={exhaleAudioRef} preload="auto">
+        <source src="/assets/audio/exala.mp3" type="audio/mpeg" />
+      </audio>
+    </div>
+  );
+};
+
+export default BreathingApp;
