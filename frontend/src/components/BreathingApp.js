@@ -236,8 +236,13 @@ const BreathingApp = () => {
     <div className="breathing-container">
       <div className="breathing-content">
         <div className="logo-container">
-          <img src="/assets/images/logo.png" alt="Academia Cortex Logo" className="logo-image" />
-          <h1 className="logo-text">ACADEMIA CORTEX</h1>
+          <div className="logo-header">
+            <img src="/assets/images/logo.png" alt="Academia Cortex Logo" className="logo-image" />
+            <div className="logo-text-container">
+              <h1 className="logo-text">ACADEMIA</h1>
+              <h1 className="logo-text">CORTEX</h1>
+            </div>
+          </div>
           <p className="subtitle">Respiración Somática</p>
         </div>
         
