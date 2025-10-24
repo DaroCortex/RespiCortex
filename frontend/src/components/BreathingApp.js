@@ -74,6 +74,7 @@ const BreathingApp = () => {
     
     // Inicializar estados
     setIsPreparation(true);
+    setIsBreathing(false);
     setPreparationTime(70);
     setText('PREPÁRATE...');
     setBreathCount(0);
@@ -92,8 +93,9 @@ const BreathingApp = () => {
       internalCounterRef.current.preparationTime -= 1;
       setPreparationTime(internalCounterRef.current.preparationTime);
       
-      // Cuando termina la preparación, iniciar respiración
+      // Cuando termina la preparación, cambiar a respiración
       if (internalCounterRef.current.preparationTime <= 0) {
+        clearInterval(mainIntervalRef.current);
         setIsPreparation(false);
         setIsBreathing(true);
         internalCounterRef.current.phaseTime = 5;
@@ -106,6 +108,11 @@ const BreathingApp = () => {
           inhaleAudioRef.current.currentTime = 0;
           inhaleAudioRef.current.play().catch(e => console.log('Error:', e));
         }
+        
+        // Iniciar ciclo de respiración
+        setTimeout(() => {
+          startBreathingCycle();
+        }, 100);
       }
     }, 1000);
   };
