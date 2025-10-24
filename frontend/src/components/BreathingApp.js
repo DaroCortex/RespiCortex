@@ -276,6 +276,13 @@ const BreathingApp = () => {
     }
   };
   
+  const skipIntro = () => {
+    // Saltar el audio a 1:10 (70 segundos)
+    if (meditationAudioRef.current) {
+      meditationAudioRef.current.currentTime = 70;
+    }
+  };
+  
   return (
     <div className="breathing-container">
       <div className="breathing-content">
