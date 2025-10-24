@@ -345,6 +345,13 @@ const BreathingApp = () => {
             {isPreparation || isBreathing ? 'PAUSAR' : breathCount > 0 ? 'CONTINUAR' : 'INICIAR'}
           </button>
           <button 
+            className="btn btn-skip"
+            onClick={skipIntro}
+            disabled={!isPreparation && !isBreathing}
+          >
+            SALTAR INTRO
+          </button>
+          <button 
             className="btn btn-reset"
             onClick={resetSession}
             disabled={!isPreparation && !isBreathing && breathCount === 0}
