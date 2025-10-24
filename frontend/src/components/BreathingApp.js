@@ -157,14 +157,6 @@ const BreathingApp = () => {
     }, 1000);
   };
   
-  // Observar cuando termina la preparación para iniciar el ciclo de respiración
-  useEffect(() => {
-    if (isBreathing && !isPreparation && mainIntervalRef.current) {
-      clearInterval(mainIntervalRef.current);
-      startBreathingCycle();
-    }
-  }, [isBreathing, isPreparation]);
-  
   const pauseSession = () => {
     // Limpiar intervalo principal
     if (mainIntervalRef.current) {
