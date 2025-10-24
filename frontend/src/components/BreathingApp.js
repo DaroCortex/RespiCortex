@@ -229,10 +229,13 @@ const BreathingApp = () => {
   };
   
   const resetSession = () => {
-    clearInterval(preparationIntervalRef.current);
-    clearInterval(breathingIntervalRef.current);
-    clearInterval(phaseIntervalRef.current);
+    // Limpiar intervalo principal
+    if (mainIntervalRef.current) {
+      clearInterval(mainIntervalRef.current);
+      mainIntervalRef.current = null;
+    }
     
+    // Resetear todos los estados
     setIsPreparation(false);
     setIsBreathing(false);
     setPreparationTime(70);
@@ -241,6 +244,10 @@ const BreathingApp = () => {
     setText('PREPARADO');
     setPhaseTime(5);
     
+    // Resetear contador interno
+    internalCounterRef.current = { preparationTime: 70, phaseTime: 5, currentPhase: 'inhale' };
+    
+    // Detener y resetear todos los audios
     if (meditationAudioRef.current) {
       meditationAudioRef.current.pause();
       meditationAudioRef.current.currentTime = 0;
