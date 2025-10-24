@@ -106,8 +106,13 @@ Aplicación de meditación y respiración somática coherente con guía de audio
 Todos los archivos de audio están ubicados en `/app/frontend/public/assets/audio/`:
 
 1. **RESPIRACION_SOMATICA.mp3** - Audio de meditación guiada (9.3 MB)
+   - Fuente: Dropbox (https://www.dropbox.com/scl/fi/ue2xqdpt1vcjifgwav06z/RESPIRACION-SOMATICA.MP3)
 2. **inala.mp3** - Instrucción de inhalación (85 KB)
+   - Fuente: Dropbox (https://www.dropbox.com/scl/fi/ycrq9e6r2jxsoomsgrss4/inala.MP3)
 3. **exala.mp3** - Instrucción de exhalación (99 KB)
+   - Fuente: Dropbox (https://www.dropbox.com/scl/fi/wozo3boatr88a3qj3ofla/exala.MP3)
+
+Los audios se descargan automáticamente desde Dropbox durante el despliegue de la aplicación.
 
 ## 🖼️ Diseño Visual
 
