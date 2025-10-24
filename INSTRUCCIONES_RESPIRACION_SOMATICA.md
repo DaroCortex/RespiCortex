@@ -109,9 +109,19 @@ Todos los archivos de audio están ubicados en `/app/frontend/public/assets/audi
 2. **inala.mp3** - Instrucción de inhalación (85 KB)
 3. **exala.mp3** - Instrucción de exhalación (99 KB)
 
-## 🖼️ Logo
+## 🖼️ Diseño Visual
 
-El logo de Academia Cortex está ubicado en `/app/frontend/public/assets/images/logo.png`
+### Logo y Título
+- **Posición del Logo:** A la izquierda del título
+- **Texto:** "ACADEMIA" y "CORTEX" (uno debajo del otro)
+- **Ubicación del archivo:** `/app/frontend/public/assets/images/logo.png`
+
+### Flor de la Vida
+El símbolo de respiración utiliza el patrón de la **Flor de la Vida**, un símbolo geométrico sagrado compuesto por círculos superpuestos:
+- **Estado normal (exhalación):** Tamaño base
+- **Estado de inhalación:** Se expande a 1.6x su tamaño original
+- **Animación:** Transición suave de 5 segundos
+- **Efectos visuales:** Brillo y sombras que aumentan durante la inhalación
 
 ## ⚙️ Configuración Técnica
 
