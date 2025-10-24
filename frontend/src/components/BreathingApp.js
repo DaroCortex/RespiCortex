@@ -36,6 +36,13 @@ const BreathingApp = () => {
     if (exhaleAudioRef.current) {
       exhaleAudioRef.current.volume = volumeBreath / 100;
     }
+    
+    // Cleanup al desmontar
+    return () => {
+      if (mainIntervalRef.current) {
+        clearInterval(mainIntervalRef.current);
+      }
+    };
   }, []);
   
   useEffect(() => {
