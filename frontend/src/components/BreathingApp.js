@@ -19,10 +19,11 @@ const BreathingApp = () => {
   const inhaleAudioRef = useRef(null);
   const exhaleAudioRef = useRef(null);
   
-  // Intervalos
-  const preparationIntervalRef = useRef(null);
-  const breathingIntervalRef = useRef(null);
-  const phaseIntervalRef = useRef(null);
+  // Un solo intervalo principal
+  const mainIntervalRef = useRef(null);
+  
+  // Contadores internos
+  const internalCounterRef = useRef({ preparationTime: 70, phaseTime: 5, currentPhase: 'inhale' });
   
   useEffect(() => {
     // Configurar volúmenes iniciales
