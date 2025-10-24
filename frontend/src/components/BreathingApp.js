@@ -152,31 +152,25 @@ const BreathingApp = () => {
   }, [isBreathing, isPreparation]);
   
   const pauseSession = () => {
-    if (isPreparation) {
-      clearInterval(preparationIntervalRef.current);
-      setIsPreparation(false);
-      setText('PAUSADO');
-      
-      // Pausar audio de meditación durante preparación
-      if (meditationAudioRef.current) {
-        meditationAudioRef.current.pause();
-      }
-    } else if (isBreathing) {
-      clearInterval(breathingIntervalRef.current);
-      clearInterval(phaseIntervalRef.current);
-      setIsBreathing(false);
-      setText('PAUSADO');
-      
-      // Pausar todos los audios
-      if (meditationAudioRef.current) {
-        meditationAudioRef.current.pause();
-      }
-      if (inhaleAudioRef.current) {
-        inhaleAudioRef.current.pause();
-      }
-      if (exhaleAudioRef.current) {
-        exhaleAudioRef.current.pause();
-      }
+    // Limpiar intervalo principal
+    if (mainIntervalRef.current) {
+      clearInterval(mainIntervalRef.current);
+      mainIntervalRef.current = null;
+    }
+    
+    setIsPreparation(false);
+    setIsBreathing(false);
+    setText('PAUSADO');
+    
+    // Pausar todos los audios
+    if (meditationAudioRef.current) {
+      meditationAudioRef.current.pause();
+    }
+    if (inhaleAudioRef.current) {
+      inhaleAudioRef.current.pause();
+    }
+    if (exhaleAudioRef.current) {
+      exhaleAudioRef.current.pause();
     }
   };
   
