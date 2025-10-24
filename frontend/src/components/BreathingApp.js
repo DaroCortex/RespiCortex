@@ -60,9 +60,19 @@ const BreathingApp = () => {
   };
   
   const startPreparation = () => {
+    // Limpiar cualquier intervalo existente
+    if (mainIntervalRef.current) {
+      clearInterval(mainIntervalRef.current);
+    }
+    
+    // Inicializar estados
     setIsPreparation(true);
     setPreparationTime(70);
     setText('PREPÁRATE...');
+    setBreathCount(0);
+    
+    // Resetear contador interno
+    internalCounterRef.current = { preparationTime: 70, phaseTime: 5, currentPhase: 'inhale' };
     
     // Iniciar audio de meditación inmediatamente
     if (meditationAudioRef.current) {
@@ -70,70 +80,76 @@ const BreathingApp = () => {
       meditationAudioRef.current.play().catch(e => console.log('Error reproduciendo meditación:', e));
     }
     
-    preparationIntervalRef.current = setInterval(() => {
-      setPreparationTime((prevTime) => {
-        if (prevTime <= 1) {
-          clearInterval(preparationIntervalRef.current);
-          startBreathingSession();
-          return 0;
+    // Un solo intervalo que controla todo
+    mainIntervalRef.current = setInterval(() => {
+      internalCounterRef.current.preparationTime -= 1;
+      setPreparationTime(internalCounterRef.current.preparationTime);
+      
+      // Cuando termina la preparación, iniciar respiración
+      if (internalCounterRef.current.preparationTime <= 0) {
+        setIsPreparation(false);
+        setIsBreathing(true);
+        internalCounterRef.current.phaseTime = 5;
+        setPhaseTime(5);
+        setCurrentPhase('inhale');
+        setText('INHALA');
+        
+        // Reproducir primer audio de inhalación
+        if (inhaleAudioRef.current) {
+          inhaleAudioRef.current.currentTime = 0;
+          inhaleAudioRef.current.play().catch(e => console.log('Error:', e));
         }
-        return prevTime - 1;
-      });
+      }
     }, 1000);
   };
   
-  const startBreathingSession = () => {
-    setIsPreparation(false);
-    setIsBreathing(true);
-    setBreathCount(0);
-    setCurrentPhase('inhale');
-    setPhaseTime(5);
-    
-    // Iniciar con inhalación inmediatamente
-    startInhale();
-    
-    // Contador de fase (5 segundos)
-    phaseIntervalRef.current = setInterval(() => {
-      setPhaseTime((prevTime) => {
-        if (prevTime <= 1) {
-          return 5;
-        }
-        return prevTime - 1;
-      });
-    }, 1000);
-    
-    // Alternar entre inhalar y exhalar cada 5 segundos
-    breathingIntervalRef.current = setInterval(() => {
-      setCurrentPhase((prevPhase) => {
-        if (prevPhase === 'inhale') {
-          startExhale();
-          return 'exhale';
+  const startBreathingCycle = () => {
+    // Esta función maneja el ciclo de respiración después de la preparación
+    mainIntervalRef.current = setInterval(() => {
+      internalCounterRef.current.phaseTime -= 1;
+      setPhaseTime(internalCounterRef.current.phaseTime);
+      
+      // Cuando termina una fase, cambiar a la siguiente
+      if (internalCounterRef.current.phaseTime <= 0) {
+        if (internalCounterRef.current.currentPhase === 'inhale') {
+          // Cambiar a exhalar
+          internalCounterRef.current.currentPhase = 'exhale';
+          internalCounterRef.current.phaseTime = 5;
+          setCurrentPhase('exhale');
+          setPhaseTime(5);
+          setText('EXHALA');
+          setBreathCount(prev => prev + 1);
+          
+          // Reproducir audio de exhalación
+          if (exhaleAudioRef.current) {
+            exhaleAudioRef.current.currentTime = 0;
+            exhaleAudioRef.current.play().catch(e => console.log('Error:', e));
+          }
         } else {
-          startInhale();
-          return 'inhale';
+          // Cambiar a inhalar
+          internalCounterRef.current.currentPhase = 'inhale';
+          internalCounterRef.current.phaseTime = 5;
+          setCurrentPhase('inhale');
+          setPhaseTime(5);
+          setText('INHALA');
+          
+          // Reproducir audio de inhalación
+          if (inhaleAudioRef.current) {
+            inhaleAudioRef.current.currentTime = 0;
+            inhaleAudioRef.current.play().catch(e => console.log('Error:', e));
+          }
         }
-      });
-    }, 5000);
+      }
+    }, 1000);
   };
   
-  const startInhale = () => {
-    setText('INHALA');
-    setPhaseTime(5);
-    if (inhaleAudioRef.current) {
-      inhaleAudioRef.current.currentTime = 0;
-      inhaleAudioRef.current.play().catch(e => console.log('Error reproduciendo inhala:', e));
+  // Observar cuando termina la preparación para iniciar el ciclo de respiración
+  useEffect(() => {
+    if (isBreathing && !isPreparation && mainIntervalRef.current) {
+      clearInterval(mainIntervalRef.current);
+      startBreathingCycle();
     }
-  };
-  
-  const startExhale = () => {
-    setText('EXHALA');
-    setPhaseTime(5);
-    setBreathCount((prevCount) => prevCount + 1);
-    if (exhaleAudioRef.current) {
-      exhaleAudioRef.current.currentTime = 0;
-      exhaleAudioRef.current.play().catch(e => console.log('Error reproduciendo exhala:', e));
-    }
-  };
+  }, [isBreathing, isPreparation]);
   
   const pauseSession = () => {
     if (isPreparation) {
