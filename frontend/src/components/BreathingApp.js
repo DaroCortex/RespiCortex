@@ -281,6 +281,33 @@ const BreathingApp = () => {
     if (meditationAudioRef.current) {
       meditationAudioRef.current.currentTime = 70;
     }
+    
+    // Limpiar intervalo de preparación
+    if (mainIntervalRef.current) {
+      clearInterval(mainIntervalRef.current);
+    }
+    
+    // Saltar directamente a la fase de respiración
+    setIsPreparation(false);
+    setIsBreathing(true);
+    setPreparationTime(0);
+    setPhaseTime(5);
+    setCurrentPhase('inhale');
+    setText('INHALA');
+    
+    // Resetear contador interno
+    internalCounterRef.current = { preparationTime: 0, phaseTime: 5, currentPhase: 'inhale' };
+    
+    // Reproducir primer audio de inhalación
+    if (inhaleAudioRef.current) {
+      inhaleAudioRef.current.currentTime = 0;
+      inhaleAudioRef.current.play().catch(e => console.log('Error:', e));
+    }
+    
+    // Iniciar ciclo de respiración inmediatamente
+    setTimeout(() => {
+      startBreathingCycle();
+    }, 100);
   };
   
   return (
