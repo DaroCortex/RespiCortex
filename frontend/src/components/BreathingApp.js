@@ -139,12 +139,18 @@ const BreathingApp = () => {
       clearInterval(preparationIntervalRef.current);
       setIsPreparation(false);
       setText('PAUSADO');
+      
+      // Pausar audio de meditación durante preparación
+      if (meditationAudioRef.current) {
+        meditationAudioRef.current.pause();
+      }
     } else if (isBreathing) {
       clearInterval(breathingIntervalRef.current);
       clearInterval(phaseIntervalRef.current);
       setIsBreathing(false);
       setText('PAUSADO');
       
+      // Pausar todos los audios
       if (meditationAudioRef.current) {
         meditationAudioRef.current.pause();
       }
