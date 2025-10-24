@@ -351,26 +351,26 @@
 
 @media (max-width: 480px) {
   .breathing-circle-container {
-    width: 250px;
-    height: 250px;
+    width: 280px;
+    height: 280px;
   }
   
-  .breathing-circle {
-    width: 150px;
-    height: 150px;
+  .flower-of-life {
+    width: 220px;
+    height: 220px;
   }
   
-  .inner-circle {
-    width: 75px;
-    height: 75px;
+  .logo-header {
+    flex-direction: column;
+    gap: 10px;
   }
   
   .logo-text {
-    font-size: 2em;
+    font-size: 1.8em;
   }
   
   .logo-image {
-    width: 90px;
+    width: 80px;
   }
   
   .timer-display {
