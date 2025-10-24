@@ -218,6 +218,16 @@
   box-shadow: 0 10px 20px rgba(0,0,0,0.2);
 }
 
+.btn-skip {
+  background: #8b5cf6;
+  color: white;
+}
+
+.btn-skip:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
 .btn-reset {
   background: #ef4444;
   color: white;
