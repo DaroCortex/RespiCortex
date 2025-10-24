@@ -254,8 +254,27 @@ const BreathingApp = () => {
         )}
         
         <div className="breathing-circle-container">
-          <div className={`breathing-circle ${currentPhase === 'inhale' && isBreathing ? 'inhaling' : ''}`}>
-            <div className="inner-circle"></div>
+          <div className={`flower-of-life ${currentPhase === 'inhale' && isBreathing ? 'inhaling' : ''}`}>
+            <svg className="flower-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              {/* Centro */}
+              <circle cx="100" cy="100" r="30" className="petal center-petal" />
+              
+              {/* Primera capa - 6 pétalos */}
+              <circle cx="100" cy="70" r="30" className="petal" />
+              <circle cx="126" cy="85" r="30" className="petal" />
+              <circle cx="126" cy="115" r="30" className="petal" />
+              <circle cx="100" cy="130" r="30" className="petal" />
+              <circle cx="74" cy="115" r="30" className="petal" />
+              <circle cx="74" cy="85" r="30" className="petal" />
+              
+              {/* Segunda capa - 6 pétalos */}
+              <circle cx="100" cy="40" r="30" className="petal outer-petal" />
+              <circle cx="152" cy="70" r="30" className="petal outer-petal" />
+              <circle cx="152" cy="130" r="30" className="petal outer-petal" />
+              <circle cx="100" cy="160" r="30" className="petal outer-petal" />
+              <circle cx="48" cy="130" r="30" className="petal outer-petal" />
+              <circle cx="48" cy="70" r="30" className="petal outer-petal" />
+            </svg>
           </div>
           <div className={`breathing-text ${isBreathing ? 'pulsing' : ''}`}>{breathingText}</div>
           {isBreathing && (
