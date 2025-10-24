@@ -165,15 +165,36 @@ const BreathingApp = () => {
   
   const resumeSession = () => {
     if (preparationTime > 0 && !isBreathing) {
-      startPreparation();
-    } else if (!isBreathing && breathCount > 0) {
-      setIsBreathing(true);
-      setPhaseTime(5);
+      // Reanudar preparación
+      setIsPreparation(true);
+      setText('PREPÁRATE...');
       
+      // Continuar audio de meditación
       if (meditationAudioRef.current) {
         meditationAudioRef.current.play().catch(e => console.log('Error:', e));
       }
       
+      preparationIntervalRef.current = setInterval(() => {
+        setPreparationTime((prevTime) => {
+          if (prevTime <= 1) {
+            clearInterval(preparationIntervalRef.current);
+            startBreathingSession();
+            return 0;
+          }
+          return prevTime - 1;
+        });
+      }, 1000);
+    } else if (!isBreathing && breathCount > 0) {
+      // Reanudar respiración
+      setIsBreathing(true);
+      setPhaseTime(5);
+      
+      // Continuar audio de meditación
+      if (meditationAudioRef.current) {
+        meditationAudioRef.current.play().catch(e => console.log('Error:', e));
+      }
+      
+      // Continuar con la fase actual
       if (currentPhase === 'inhale') {
         startInhale();
       } else {
