@@ -175,63 +175,56 @@ const BreathingApp = () => {
   };
   
   const resumeSession = () => {
-    if (preparationTime > 0 && !isBreathing) {
+    // Continuar audio de meditación
+    if (meditationAudioRef.current) {
+      meditationAudioRef.current.play().catch(e => console.log('Error:', e));
+    }
+    
+    if (preparationTime > 0) {
       // Reanudar preparación
       setIsPreparation(true);
       setText('PREPÁRATE...');
+      internalCounterRef.current.preparationTime = preparationTime;
       
-      // Continuar audio de meditación
-      if (meditationAudioRef.current) {
-        meditationAudioRef.current.play().catch(e => console.log('Error:', e));
-      }
-      
-      preparationIntervalRef.current = setInterval(() => {
-        setPreparationTime((prevTime) => {
-          if (prevTime <= 1) {
-            clearInterval(preparationIntervalRef.current);
-            startBreathingSession();
-            return 0;
+      mainIntervalRef.current = setInterval(() => {
+        internalCounterRef.current.preparationTime -= 1;
+        setPreparationTime(internalCounterRef.current.preparationTime);
+        
+        if (internalCounterRef.current.preparationTime <= 0) {
+          setIsPreparation(false);
+          setIsBreathing(true);
+          internalCounterRef.current.phaseTime = 5;
+          setPhaseTime(5);
+          setCurrentPhase('inhale');
+          setText('INHALA');
+          
+          if (inhaleAudioRef.current) {
+            inhaleAudioRef.current.currentTime = 0;
+            inhaleAudioRef.current.play().catch(e => console.log('Error:', e));
           }
-          return prevTime - 1;
-        });
+        }
       }, 1000);
-    } else if (!isBreathing && breathCount > 0) {
+    } else {
       // Reanudar respiración
       setIsBreathing(true);
-      setPhaseTime(5);
+      internalCounterRef.current.phaseTime = phaseTime;
+      internalCounterRef.current.currentPhase = currentPhase;
       
-      // Continuar audio de meditación
-      if (meditationAudioRef.current) {
-        meditationAudioRef.current.play().catch(e => console.log('Error:', e));
-      }
-      
-      // Continuar con la fase actual
       if (currentPhase === 'inhale') {
-        startInhale();
+        setText('INHALA');
+        if (inhaleAudioRef.current) {
+          inhaleAudioRef.current.currentTime = 0;
+          inhaleAudioRef.current.play().catch(e => console.log('Error:', e));
+        }
       } else {
-        startExhale();
+        setText('EXHALA');
+        if (exhaleAudioRef.current) {
+          exhaleAudioRef.current.currentTime = 0;
+          exhaleAudioRef.current.play().catch(e => console.log('Error:', e));
+        }
       }
       
-      phaseIntervalRef.current = setInterval(() => {
-        setPhaseTime((prevTime) => {
-          if (prevTime <= 1) {
-            return 5;
-          }
-          return prevTime - 1;
-        });
-      }, 1000);
-      
-      breathingIntervalRef.current = setInterval(() => {
-        setCurrentPhase((prevPhase) => {
-          if (prevPhase === 'inhale') {
-            startExhale();
-            return 'exhale';
-          } else {
-            startInhale();
-            return 'inhale';
-          }
-        });
-      }, 5000);
+      startBreathingCycle();
     }
   };
   
