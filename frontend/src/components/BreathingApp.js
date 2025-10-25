@@ -404,7 +404,7 @@ const BreathingApp = () => {
           <p>• Visualiza que el aire masajea tu corazón o abdomen</p>
           <p>• Mantén un ritmo constante y relajado</p>
           <div className="pattern-info">
-            Patrón: <span className="pattern-highlight">5 seg inhalar - 5 seg exhalar</span>
+            Patrón: <span className="pattern-highlight">4 seg inhalar - 4 seg exhalar</span>
           </div>
         </div>
       </div>
