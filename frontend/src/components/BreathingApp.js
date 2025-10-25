@@ -144,30 +144,15 @@ const BreathingApp = () => {
       internalCounterRef.current.phaseTime -= 1;
       setPhaseTime(internalCounterRef.current.phaseTime);
       
-      // Cuando termina una fase, cambiar a la siguiente
+      // Cuando termina un ciclo de 8 segundos, iniciar el siguiente
       if (internalCounterRef.current.phaseTime <= 0) {
-        if (internalCounterRef.current.currentPhase === 'inhale') {
-          // Cambiar a exhalar
-          internalCounterRef.current.currentPhase = 'exhale';
-          internalCounterRef.current.phaseTime = 5;
-          setCurrentPhase('exhale');
-          setPhaseTime(5);
-          setText('EXHALA');
-          setBreathCount(prev => prev + 1);
-          
-          // Reproducir audio de exhalación
-          playAudioSafe(exhaleAudioRef);
-        } else {
-          // Cambiar a inhalar
-          internalCounterRef.current.currentPhase = 'inhale';
-          internalCounterRef.current.phaseTime = 5;
-          setCurrentPhase('inhale');
-          setPhaseTime(5);
-          setText('INHALA');
-          
-          // Reproducir audio de inhalación
-          playAudioSafe(inhaleAudioRef);
-        }
+        // Resetear contador de ciclo
+        internalCounterRef.current.phaseTime = 8;
+        setPhaseTime(8);
+        setBreathCount(prev => prev + 1);
+        
+        // Reproducir audio de ciclo completo (inhala + exhala = 8 segundos)
+        playAudioSafe(breathCycleAudioRef);
       }
     }, 1000);
   };
