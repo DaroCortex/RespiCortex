@@ -196,27 +196,22 @@ const BreathingApp = () => {
         if (internalCounterRef.current.preparationTime <= 0) {
           setIsPreparation(false);
           setIsBreathing(true);
-          internalCounterRef.current.phaseTime = 5;
-          setPhaseTime(5);
-          setCurrentPhase('inhale');
-          setText('INHALA');
+          internalCounterRef.current.phaseTime = 8;
+          setPhaseTime(8);
+          setCurrentPhase('cycle');
+          setText('RESPIRA');
           
-          playAudioSafe(inhaleAudioRef);
+          playAudioSafe(breathCycleAudioRef);
         }
       }, 1000);
     } else {
       // Reanudar respiración
       setIsBreathing(true);
       internalCounterRef.current.phaseTime = phaseTime;
-      internalCounterRef.current.currentPhase = currentPhase;
+      internalCounterRef.current.currentPhase = 'cycle';
       
-      if (currentPhase === 'inhale') {
-        setText('INHALA');
-        playAudioSafe(inhaleAudioRef);
-      } else {
-        setText('EXHALA');
-        playAudioSafe(exhaleAudioRef);
-      }
+      setText('RESPIRA');
+      playAudioSafe(breathCycleAudioRef);
       
       startBreathingCycle();
     }
