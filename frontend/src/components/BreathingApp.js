@@ -29,12 +29,15 @@ const BreathingApp = () => {
     // Configurar volúmenes iniciales
     if (meditationAudioRef.current) {
       meditationAudioRef.current.volume = volumeMeditation / 100;
+      meditationAudioRef.current.load(); // Precargar
     }
     if (inhaleAudioRef.current) {
       inhaleAudioRef.current.volume = volumeBreath / 100;
+      inhaleAudioRef.current.load(); // Precargar
     }
     if (exhaleAudioRef.current) {
       exhaleAudioRef.current.volume = volumeBreath / 100;
+      exhaleAudioRef.current.load(); // Precargar
     }
     
     // Cleanup al desmontar
