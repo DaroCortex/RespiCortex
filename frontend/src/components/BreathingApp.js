@@ -69,6 +69,35 @@ const BreathingApp = () => {
     return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
   
+  // Función auxiliar para reproducir audio de forma segura en móviles
+  const playAudioSafe = async (audioRef) => {
+    if (!audioRef.current) return;
+    
+    try {
+      // Pausar y resetear posición
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      
+      // Esperar un momento para que el audio esté listo
+      await new Promise(resolve => setTimeout(resolve, 50));
+      
+      // Intentar reproducir
+      const playPromise = audioRef.current.play();
+      
+      if (playPromise !== undefined) {
+        playPromise.catch(error => {
+          console.log('Error al reproducir audio:', error);
+          // Reintentar después de un momento
+          setTimeout(() => {
+            audioRef.current.play().catch(e => console.log('Reintento fallido:', e));
+          }, 100);
+        });
+      }
+    } catch (error) {
+      console.log('Error en playAudioSafe:', error);
+    }
+  };
+  
   const startPreparation = () => {
     // Limpiar cualquier intervalo existente
     if (mainIntervalRef.current) {
