@@ -314,10 +314,7 @@ const BreathingApp = () => {
     internalCounterRef.current = { preparationTime: 0, phaseTime: 5, currentPhase: 'inhale' };
     
     // Reproducir primer audio de inhalación
-    if (inhaleAudioRef.current) {
-      inhaleAudioRef.current.currentTime = 0;
-      inhaleAudioRef.current.play().catch(e => console.log('Error:', e));
-    }
+    playAudioSafe(inhaleAudioRef);
     
     // Iniciar ciclo de respiración inmediatamente
     setTimeout(() => {
