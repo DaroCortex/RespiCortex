@@ -308,7 +308,7 @@ const BreathingApp = () => {
         )}
         
         <div className="breathing-circle-container">
-          <div className={`flower-of-life ${currentPhase === 'inhale' && isBreathing ? 'inhaling' : ''}`}>
+          <div className={`flower-of-life ${isBreathing && phaseTime > 4 ? 'inhaling' : ''}`}>
             <svg className="flower-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
               {/* Centro */}
               <circle cx="100" cy="100" r="30" className="petal center-petal" />
