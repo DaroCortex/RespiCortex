@@ -270,15 +270,15 @@ const BreathingApp = () => {
     setIsPreparation(false);
     setIsBreathing(true);
     setPreparationTime(0);
-    setPhaseTime(5);
-    setCurrentPhase('inhale');
-    setText('INHALA');
+    setPhaseTime(8);
+    setCurrentPhase('cycle');
+    setText('RESPIRA');
     
     // Resetear contador interno
-    internalCounterRef.current = { preparationTime: 0, phaseTime: 5, currentPhase: 'inhale' };
+    internalCounterRef.current = { preparationTime: 0, phaseTime: 8, currentPhase: 'cycle' };
     
-    // Reproducir primer audio de inhalación
-    playAudioSafe(inhaleAudioRef);
+    // Reproducir audio de ciclo completo
+    playAudioSafe(breathCycleAudioRef);
     
     // Iniciar ciclo de respiración inmediatamente
     setTimeout(() => {
