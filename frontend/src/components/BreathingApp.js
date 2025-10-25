@@ -229,25 +229,21 @@ const BreathingApp = () => {
     setIsBreathing(false);
     setPreparationTime(70);
     setBreathCount(0);
-    setCurrentPhase('inhale');
+    setCurrentPhase('cycle');
     setText('PREPARADO');
-    setPhaseTime(5);
+    setPhaseTime(8);
     
     // Resetear contador interno
-    internalCounterRef.current = { preparationTime: 70, phaseTime: 5, currentPhase: 'inhale' };
+    internalCounterRef.current = { preparationTime: 70, phaseTime: 8, currentPhase: 'cycle' };
     
     // Detener y resetear todos los audios
     if (meditationAudioRef.current) {
       meditationAudioRef.current.pause();
       meditationAudioRef.current.currentTime = 0;
     }
-    if (inhaleAudioRef.current) {
-      inhaleAudioRef.current.pause();
-      inhaleAudioRef.current.currentTime = 0;
-    }
-    if (exhaleAudioRef.current) {
-      exhaleAudioRef.current.pause();
-      exhaleAudioRef.current.currentTime = 0;
+    if (breathCycleAudioRef.current) {
+      breathCycleAudioRef.current.pause();
+      breathCycleAudioRef.current.currentTime = 0;
     }
   };
   
