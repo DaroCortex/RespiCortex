@@ -16,8 +16,7 @@ const BreathingApp = () => {
   
   // Referencias de audio
   const meditationAudioRef = useRef(null);
-  const inhaleAudioRef = useRef(null);
-  const exhaleAudioRef = useRef(null);
+  const breathCycleAudioRef = useRef(null); // Audio único de 8 segundos con inhala y exhala
   
   // Un solo intervalo principal
   const mainIntervalRef = useRef(null);
