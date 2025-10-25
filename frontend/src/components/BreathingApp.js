@@ -172,11 +172,8 @@ const BreathingApp = () => {
     if (meditationAudioRef.current) {
       meditationAudioRef.current.pause();
     }
-    if (inhaleAudioRef.current) {
-      inhaleAudioRef.current.pause();
-    }
-    if (exhaleAudioRef.current) {
-      exhaleAudioRef.current.pause();
+    if (breathCycleAudioRef.current) {
+      breathCycleAudioRef.current.pause();
     }
   };
   
