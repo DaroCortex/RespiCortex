@@ -176,7 +176,6 @@ const BreathingApp = () => {
           // Reproducir audio de inhalación
           playAudioSafe(inhaleAudioRef);
         }
-        }
       }
     }, 1000);
   };
