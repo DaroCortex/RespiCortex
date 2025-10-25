@@ -446,13 +446,13 @@ const BreathingApp = () => {
       </div>
       
       {/* Audio elements */}
-      <audio ref={meditationAudioRef} preload="auto">
+      <audio ref={meditationAudioRef} preload="auto" playsInline>
         <source src="/assets/audio/RESPIRACION_SOMATICA.mp3" type="audio/mpeg" />
       </audio>
-      <audio ref={inhaleAudioRef} preload="auto">
+      <audio ref={inhaleAudioRef} preload="auto" playsInline>
         <source src="/assets/audio/inala.mp3" type="audio/mpeg" />
       </audio>
-      <audio ref={exhaleAudioRef} preload="auto">
+      <audio ref={exhaleAudioRef} preload="auto" playsInline>
         <source src="/assets/audio/exala.mp3" type="audio/mpeg" />
       </audio>
     </div>
