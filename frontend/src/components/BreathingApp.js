@@ -50,11 +50,8 @@ const BreathingApp = () => {
   }, [volumeMeditation]);
   
   useEffect(() => {
-    if (inhaleAudioRef.current) {
-      inhaleAudioRef.current.volume = volumeBreath / 100;
-    }
-    if (exhaleAudioRef.current) {
-      exhaleAudioRef.current.volume = volumeBreath / 100;
+    if (breathCycleAudioRef.current) {
+      breathCycleAudioRef.current.volume = volumeBreath / 100;
     }
   }, [volumeBreath]);
   
