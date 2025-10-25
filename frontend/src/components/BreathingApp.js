@@ -103,8 +103,8 @@ const BreathingApp = () => {
     setText('PREPÁRATE...');
     setBreathCount(0);
     
-    // Resetear contador interno
-    internalCounterRef.current = { preparationTime: 70, phaseTime: 5, currentPhase: 'inhale' };
+    // Resetear contador interno (ahora ciclo de 8 segundos)
+    internalCounterRef.current = { preparationTime: 70, phaseTime: 8, currentPhase: 'cycle' };
     
     // Iniciar audio de meditación inmediatamente
     if (meditationAudioRef.current) {
@@ -122,13 +122,13 @@ const BreathingApp = () => {
         clearInterval(mainIntervalRef.current);
         setIsPreparation(false);
         setIsBreathing(true);
-        internalCounterRef.current.phaseTime = 5;
-        setPhaseTime(5);
-        setCurrentPhase('inhale');
-        setText('INHALA');
+        internalCounterRef.current.phaseTime = 8;
+        setPhaseTime(8);
+        setCurrentPhase('cycle');
+        setText('RESPIRA');
         
-        // Reproducir primer audio de inhalación
-        playAudioSafe(inhaleAudioRef);
+        // Reproducir audio de ciclo completo (8 segundos)
+        playAudioSafe(breathCycleAudioRef);
         
         // Iniciar ciclo de respiración
         setTimeout(() => {
