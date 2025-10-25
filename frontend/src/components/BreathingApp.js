@@ -399,8 +399,8 @@ const BreathingApp = () => {
         
         <div className="instructions">
           <h3>📖 Instrucciones</h3>
-          <p>• <strong>Inhala</strong> por la nariz durante 5 segundos</p>
-          <p>• <strong>Exhala</strong> por la nariz durante 5 segundos</p>
+          <p>• <strong>Inhala</strong> por la nariz durante 4 segundos</p>
+          <p>• <strong>Exhala</strong> por la nariz durante 4 segundos</p>
           <p>• Visualiza que el aire masajea tu corazón o abdomen</p>
           <p>• Mantén un ritmo constante y relajado</p>
           <div className="pattern-info">
