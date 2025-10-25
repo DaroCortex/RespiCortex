@@ -228,10 +228,7 @@ const BreathingApp = () => {
           setCurrentPhase('inhale');
           setText('INHALA');
           
-          if (inhaleAudioRef.current) {
-            inhaleAudioRef.current.currentTime = 0;
-            inhaleAudioRef.current.play().catch(e => console.log('Error:', e));
-          }
+          playAudioSafe(inhaleAudioRef);
         }
       }, 1000);
     } else {
@@ -242,16 +239,10 @@ const BreathingApp = () => {
       
       if (currentPhase === 'inhale') {
         setText('INHALA');
-        if (inhaleAudioRef.current) {
-          inhaleAudioRef.current.currentTime = 0;
-          inhaleAudioRef.current.play().catch(e => console.log('Error:', e));
-        }
+        playAudioSafe(inhaleAudioRef);
       } else {
         setText('EXHALA');
-        if (exhaleAudioRef.current) {
-          exhaleAudioRef.current.currentTime = 0;
-          exhaleAudioRef.current.play().catch(e => console.log('Error:', e));
-        }
+        playAudioSafe(exhaleAudioRef);
       }
       
       startBreathingCycle();
